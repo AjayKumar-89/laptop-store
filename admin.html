@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laptop Store Admin Panel</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      background: #f3f4f6;
+      color: #333;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-section, .admin-section {
+      display: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    th {
+      background: #f1f5f9;
+    }
+
+    .actions button {
+      background: #059669;
+      margin: 0 3px;
+    }
+
+    .actions button.delete {
+      background: #dc2626;
+    }
+
+    .add-section {
+      margin-top: 2rem;
+      background: #f9fafb;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Panel - Laptop Store</h1>
+  </header>
+
+  <div class="container">
+    <!-- LOGIN SECTION -->
+    <div id="loginSection" class="login-section active">
+      <h2>Admin Login</h2>
+      <div class="form-group">
+        <label>Username:</label>
+        <input type="text" id="username" placeholder="Enter admin username" />
+      </div>
+      <div class="form-group">
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password" />
+      </div>
+      <button onclick="login()">Login</button>
+    </div>
+
+    <!-- ADMIN SECTION -->
+    <div id="adminSection" class="admin-section">
+      <h2>Welcome, Admin 👋</h2>
+      <button onclick="logout()">Logout</button>
+
+      <h3 style="margin-top:1.5rem;">Laptop Inventory</h3>
+      <table id="laptopTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Laptop Name</th>
+            <th>Price (₹)</th>
+            <th>Offer</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="laptopBody"></tbody>
+      </table>
+
+      <div class="add-section">
+        <h3>Add New Laptop</h3>
+        <div class="form-group">
+          <label>Name:</label>
+          <input type="text" id="newName" placeholder="Enter laptop name" />
+        </div>
+        <div class="form-group">
+          <label>Price (₹):</label>
+          <input type="number" id="newPrice" placeholder="Enter price" />
+        </div>
+        <div class="form-group">
+          <label>Offer:</label>
+          <input type="text" id="newOffer" placeholder="Enter offer (optional)" />
+        </div>
+        <button onclick="addLaptop()">Add Laptop</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dummy admin credentials
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "12345";
+
+    // Sample data
+    let laptops = [
+      { name: "HP Pavilion 15", price: 59999, offer: "10% Off" },
+      { name: "Dell Inspiron 14", price: 55999, offer: "₹3000 Cashback" },
+      { name: "Lenovo IdeaPad Slim 3", price: 48999, offer: "Free Mouse" }
+    ];
+
+    function login() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        document.getElementById("loginSection").classList.remove("active");
+        document.getElementById("adminSection").classList.add("active");
+        renderTable();
+      } else {
+        alert("Invalid credentials! Try admin / 12345");
+      }
+    }
+
+    function logout() {
+      document.getElementById("loginSection").classList.add("active");
+      document.getElementById("adminSection").classList.remove("active");
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("laptopBody");
+      tbody.innerHTML = "";
+      laptops.forEach((laptop, index) => {
+        const row = `
+          <tr>
+            <td>${index + 1}</td>
+            <td contenteditable="true" onblur="updateLaptop(${index}, 'name', this.innerText)">${laptop.name}</td>
+            <td contenteditable="true" onblur="updateLaptop(${index}, 'price', this.innerText)">${laptop.price}</td>
+            <td contenteditable="true" onblur="updateLaptop(${index}, 'offer', this.innerText)">${laptop.offer}</td>
+            <td class="actions">
+              <button class="delete" onclick="deleteLaptop(${index})">Delete</button>
+            </td>
+          </tr>
+        `;
+        tbody.insertAdjacentHTML("beforeend", row);
+      });
+    }
+
+    function updateLaptop(index, field, value) {
+      laptops[index][field] = value;
+      alert(`Updated ${field} for laptop ${index + 1}`);
+    }
+
+    function addLaptop() {
+      const name = document.getElementById("newName").value.trim();
+      const price = document.getElementById("newPrice").value.trim();
+      const offer = document.getElementById("newOffer").value.trim();
+
+      if (!name || !price) {
+        alert("Please enter laptop name and price.");
+        return;
+      }
+
+      laptops.push({ name, price, offer });
+      renderTable();
+
+      // Clear inputs
+      document.getElementById("newName").value = "";
+      document.getElementById("newPrice").value = "";
+      document.getElementById("newOffer").value = "";
+    }
+
+    function deleteLaptop(index) {
+      if (confirm("Are you sure you want to delete this laptop?")) {
+        laptops.splice(index, 1);
+        renderTable();
+      }
+    }
+  </script>
+</body>
+</html>

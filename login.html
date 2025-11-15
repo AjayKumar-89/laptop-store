@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Laptop Store</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      background: #f3f4f6;
+    }
+    header {
+      background: #1e3a8a;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+    section {
+      max-width: 400px;
+      background: white;
+      padding: 2rem;
+      margin: 3rem auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    input {
+      display: block;
+      width: 100%;
+      padding: 0.7rem;
+      margin: 1rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    footer {
+      background: #1e3a8a;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      position: fixed;
+      width: 100%;
+      bottom: 0;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">LaptopStore</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="login.html">Login</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section>
+  <h2>Login</h2>
+  <form onsubmit="return loginUser(event)">
+    <input type="text" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2025 LaptopStore | All Rights Reserved</p>
+</footer>
+
+<script>
+  // Example user credentials
+  const users = [
+    { email: "ajay@123gmail.com", password: "admin123", role: "admin" },
+    { email: "user@laptopstore.com", password: "user123", role: "user" }
+  ];
+
+  function loginUser(event) {
+    event.preventDefault(); // stop form from submitting automatically
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // Check if user exists
+    const user = users.find(
+      u => u.email === email && u.password === password
+    );
+
+    if (user) {
+      // Save user data in localStorage (optional)
+      localStorage.setItem("loggedInUser", JSON.stringify(user));
+
+      alert("Login successful! Redirecting...");
+      // Redirect to dashboard
+      window.location.href = "dashboard.html";
+    } else {
+      alert("Invalid email or password!");
+    }
+  }
+</script>
+</body>
+</html>
